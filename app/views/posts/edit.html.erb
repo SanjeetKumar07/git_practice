@@ -1,0 +1,34 @@
+<h1>Edit Post</h1>
+
+<%= form_with model: @post, local: true do |form| %>
+  <div>
+    <%= form.label :title %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :excerpt %><br>
+    <%= form.text_area :excerpt, rows: 3 %>
+  </div>
+
+  <div>
+    <%= form.label :content %><br>
+    <%= form.text_area :content, rows: 6 %>
+  </div>
+
+  <div>
+    <%= form.label :author %><br>
+    <%= form.text_field :author %>
+  </div>
+
+  <!-- Tags field -->
+  <div>
+    <%= form.label :tag_list, "Tags (comma separated)" %><br>
+    <%= form.text_field :tag_list, value: @post.tags.map(&:name).join(', ') %>
+  </div>
+
+  <div>
+    <%= form.submit "Update Post", class: "btn btn-primary" %>
+    <%= link_to "Back to All Posts", posts_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
