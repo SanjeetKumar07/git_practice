@@ -17,14 +17,9 @@
   </div>
 
   <div>
-    <%= form.label :author %><br>
-    <%= form.text_field :author %>
+    <%= form.label :tag_list, "Tags (comma separated)" %><br>
+    <%= form.text_field :tag_list, value: @post.tags.map(&:name).join(', ') %>
   </div>
-
-  <div>
-  <%= form.label :tag_list, "Tags (comma separated)" %><br>
-  <%= form.text_field :tag_list, value: @post.tags.map(&:name).join(', ') %>
-</div>
 
   <div>
     <%= form.submit "Create Post" %>

@@ -1,0 +1,25 @@
+<div class="container">
+  <h3>Edit Comment</h3>
+
+  <%= form_with model: [@post, @comment], local: true do |f| %>
+    <div>
+      <%= f.label :name %><br>
+      <%= f.text_field :name, class: "form-control" %>
+    </div>
+
+    <div>
+      <%= f.label :email %><br>
+      <%= f.text_field :email, class: "form-control" %>
+    </div>
+
+    <div>
+      <%= f.label :comment %><br>
+      <%= f.text_area :comment, rows: 4, class: "form-control" %>
+    </div>
+
+    <div style="margin-top: 10px;">
+      <%= f.submit "Update Comment", class: "btn btn-primary" %>
+      <%= link_to "Cancel", @post, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

@@ -1,7 +1,8 @@
 Rails.application.routes.draw do
-  root 'posts#index'
+ devise_for :users, sign_out_via: :get
+  root "posts#index"
 
   resources :posts do
-    resources :comments, only: [:create]
+    resources :comments, only: [:create, :edit, :update, :destroy]
   end
 end

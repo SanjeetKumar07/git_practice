@@ -28,6 +28,12 @@ gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 
+gem 'kaminari'
+gem 'devise'
+gem 'pundit'
+
+
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 

@@ -1,34 +1,246 @@
-<h1>Edit Post</h1>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
 
-<%= form_with model: @post, local: true do |form| %>
-  <div>
-    <%= form.label :title %><br>
-    <%= form.text_field :title %>
+  .container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e0e0e0;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  .page-header h1 {
+    font-size: 32px;
+    color: #222;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .breadcrumb {
+    font-size: 14px;
+    color: #666;
+  }
+
+  .breadcrumb a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .form-group {
+    margin-bottom: 25px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #333;
+    box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+  }
+
+  .form-control.large {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-control.medium {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  .help-text {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+  }
+
+  .actions {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .btn-primary {
+    background-color: #333;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #111;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background-color: #545b62;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .alert {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .alert-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      margin: 20px;
+      padding: 20px 25px;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Edit Post</h1>
+    <div class="breadcrumb">
+      <%= link_to "All Posts", posts_path %> / 
+      <%= link_to truncate(@post.title, length: 30), post_path(@post) %> / 
+      Edit
+    </div>
   </div>
 
-  <div>
-    <%= form.label :excerpt %><br>
-    <%= form.text_area :excerpt, rows: 3 %>
-  </div>
+  <% if @post.errors.any? %>
+    <div class="alert alert-error">
+      <strong>Please fix the following errors:</strong>
+      <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+        <% @post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-  <div>
-    <%= form.label :content %><br>
-    <%= form.text_area :content, rows: 6 %>
-  </div>
+  <%= form_with model: @post, local: true do |form| %>
+    <div class="form-group">
+      <%= form.label :title, "Post Title" %>
+      <%= form.text_field :title, class: "form-control", placeholder: "Enter an engaging title for your post" %>
+    </div>
 
-  <div>
-    <%= form.label :author %><br>
-    <%= form.text_field :author %>
-  </div>
+    <div class="form-row">
+      <div class="form-group">
+        <%= form.label :author, "Author Name" %>
+        <%= form.text_field :author, class: "form-control", placeholder: "Your name" %>
+      </div>
+      
+      <div class="form-group">
+        <%= form.label :tag_list, "Tags" %>
+        <%= form.text_field :tag_list, 
+            value: @post.tags.map(&:name).join(', '), 
+            class: "form-control", 
+            placeholder: "e.g. Ruby, Rails, Tutorial" %>
+        <div class="help-text">Separate multiple tags with commas</div>
+      </div>
+    </div>
 
-  <!-- Tags field -->
-  <div>
-    <%= form.label :tag_list, "Tags (comma separated)" %><br>
-    <%= form.text_field :tag_list, value: @post.tags.map(&:name).join(', ') %>
-  </div>
+    <div class="form-group">
+      <%= form.label :excerpt, "Post Excerpt" %>
+      <%= form.text_area :excerpt, 
+          class: "form-control medium", 
+          placeholder: "Write a brief summary that will appear in the post listing" %>
+      <div class="help-text">A short description to entice readers (150-200 characters recommended)</div>
+    </div>
 
-  <div>
-    <%= form.submit "Update Post", class: "btn btn-primary" %>
-    <%= link_to "Back to All Posts", posts_path, class: "btn btn-secondary" %>
-  </div>
-<% end %>
+    <div class="form-group">
+      <%= form.label :content, "Post Content" %>
+      <%= form.text_area :content, 
+          class: "form-control large", 
+          placeholder: "Write your full post content here..." %>
+      <div class="help-text">The main body of your blog post</div>
+    </div>
+
+    <div class="actions">
+      <%= form.submit "Update Post", class: "btn btn-primary" %>
+      <%= link_to "View Post", post_path(@post), class: "btn btn-secondary" %>
+      <%= link_to "Cancel", posts_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

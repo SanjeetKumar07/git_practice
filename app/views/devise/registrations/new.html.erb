@@ -1,0 +1,219 @@
+<div class="auth-container">
+    <div class="auth-form">
+        <div class="brand-link">
+            <%= link_to "Blog Application", root_path %>
+        </div>
+
+        <div class="auth-header">
+            <h1>Create Account</h1>
+            <p>Join our blog community</p>
+        </div>
+
+        <% if flash[:alert] %>
+            <div class="alert alert-error">
+                <%= flash[:alert] %>
+            </div>
+        <% end %>
+
+        <% if flash[:notice] %>
+            <div class="alert alert-success">
+                <%= flash[:notice] %>
+            </div>
+        <% end %>
+
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+            <%= render "devise/shared/error_messages", resource: resource %>
+
+            <div class="form-group">
+                <%= f.label :name, "Full Name" %>
+                <%= f.text_field :name, autofocus: true, autocomplete: "name", class: "form-input", placeholder: "Enter your full name", required: true %>
+            </div>
+
+            <div class="form-group">
+                <%= f.label :email, "Email Address" %>
+                <%= f.email_field :email, autocomplete: "email", class: "form-input", placeholder: "Enter your email", required: true %>
+            </div>
+
+            <div class="form-group">
+                <%= f.label :password, "Password" %>
+                <% if @minimum_password_length %>
+                    <small class="help-text">(<%= @minimum_password_length %> characters minimum)</small>
+                <% end %>
+                <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: "Create a password", required: true %>
+            </div>
+
+            <div class="form-group">
+                <%= f.label :password_confirmation, "Confirm Password" %>
+                <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: "Confirm your password", required: true %>
+            </div>
+
+            <%= f.submit "Create Account", class: "auth-btn" %>
+        <% end %>
+
+        <div class="auth-links">
+            <p>Already have an account? <%= link_to "Sign in here", new_user_session_path %></p>
+        </div>
+    </div>
+</div>
+
+<style>
+body {
+    background-color: #f4f6f8;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-form {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #e0e0e0;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    font-size: 28px;
+    color: #222;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.auth-header p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    background-color: #fff;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    border-color: #333;
+    box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 15px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.auth-btn:hover {
+    background-color: #111;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.auth-links p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.auth-links a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.brand-link {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-link a {
+    color: #333;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.brand-link a:hover {
+    color: #555;
+}
+
+.alert {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.help-text {
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+    display: block;
+}
+</style>
